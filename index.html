@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar & Cloze Assessment: Ethiopian Itinerary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .amharic-text {
+            font-family: 'Noto Sans Ethiopic', sans-serif;
+        }
+
+        .blank-highlight {
+            background-color: #fef08a;
+            color: #854d0e;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border-bottom: 2px solid #ca8a04;
+            display: inline-block;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .blank-answered-correct {
+            background-color: #dcfce7;
+            color: #166534;
+            border-bottom: 2px solid #16a34a;
+        }
+
+        .blank-answered-wrong {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-bottom: 2px solid #dc2626;
+        }
+
+        /* Custom scrollbar for passage */
+        .passage-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .passage-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .passage-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .passage-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .speaking-indicator {
+            animation: pulse-ring 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-400 text-slate-900 p-2 rounded-lg font-extrabold text-lg shadow-sm">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg tracking-tight leading-none">ESL Grammar Assessment</h1>
+                    <p class="text-xs text-emerald-200 mt-0.5">5-Day Ethiopian Itinerary Cloze Test (48 Items)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Narrator Voice Controls -->
+                <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-full px-3 py-1.5 border border-white/20">
+                    <button id="narratorToggleBtn" onclick="toggleAutoNarrator()" title="Toggle Auto-Narration" class="flex items-center space-x-1.5 text-xs font-medium text-amber-300 hover:text-amber-200 transition">
+                        <i id="narratorIcon" class="fas fa-volume-up"></i>
+                        <span class="hidden sm:inline" id="narratorStatusText">British Narrator: ON</span>
+                    </button>
+                    <span class="mx-2 text-white/30">|</span>
+                    <button onclick="speakCurrentQuestion()" title="Read Current Question Aloud" class="text-xs text-white hover:text-amber-300 transition flex items-center space-x-1">
+                        <i class="fas fa-play-circle text-sm"></i>
+                        <span class="hidden md:inline">Read</span>
+                    </button>
+                </div>
+
+                <!-- Teacher Dashboard Trigger -->
+                <button onclick="openTeacherModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 shadow-sm">
+                    <i class="fas fa-chalkboard-teacher text-amber-400"></i>
+                    <span class="hidden sm:inline">Teacher Portal</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- VIEW 1: WELCOME & IDENTIFICATION SCREEN -->
+        <section id="welcomeScreen" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden mt-4">
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-700 px-6 py-8 text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="inline-block bg-amber-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                        Comprehensive English Proficiency
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Ethiopian Tour Itinerary: Prepositions, Tenses & Passive Voice</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base max-w-2xl">
+                        Complete all 48 contextual grammar items across a 5-day cultural journey through Addis Ababa and Bahir Dar.
+                    </p>
+                </div>
+                <i class="fas fa-plane-departure absolute right-6 bottom-4 text-7xl text-white/10"></i>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Key Features Banner -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-emerald-100 text-emerald-700 p-2 rounded-lg"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xs uppercase text-slate-700">Instant Feedback</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Immediate highlighting & irreversible answer lock.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-amber-100 text-amber-700 p-2 rounded-lg"><i class="fas fa-language"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xs uppercase text-slate-700">Bilingual Rationales</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Detailed explanations in English & Amharic (አማርኛ).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-indigo-100 text-indigo-700 p-2 rounded-lg"><i class="fas fa-headphones-alt"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xs uppercase text-slate-700">British Narrator</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Dedicated UK female voice guides each question.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Identification Form -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 border-b border-slate-200 pb-2 flex items-center">
+                        <i class="fas fa-id-card text-emerald-600 mr-2"></i> Student Identification Details
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">
+                                Full Name <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" id="studentName" placeholder="e.g., Abebe Bikila" 
+                                    class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1">
+                                Student ID Number <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <i class="fas fa-hashtag"></i>
+                                </span>
+                                <input type="text" id="studentId" placeholder="e.g., ETS-2026-0412" 
+                                    class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                            </div>
+                        </div>
+                    </div>
+                    <p id="idErrorMsg" class="text-red-600 text-xs font-semibold hidden">
+                        <i class="fas fa-exclamation-circle mr-1"></i> Please enter both your Full Name and Student ID Number before starting.
+                    </p>
+                </div>
+
+                <!-- Rules Reminder -->
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-xs text-amber-900 space-y-1">
+                    <p class="font-bold"><i class="fas fa-info-circle mr-1"></i> Important Assessment Rules:</p>
+                    <ul class="list-disc list-inside space-y-1 text-amber-800">
+                        <li>Once you click an option, your choice is <strong>final and irreversible</strong>.</li>
+                        <li>You can use <strong>Back</strong> and <strong>Next / Skip</strong> buttons or the Question Navigator grid to move between items.</li>
+                        <li>Upon completion, submit your score directly to your instructor (<strong>mesayferedegn2@gmail.com</strong>).</li>
+                    </ul>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                    <button onclick="startQuiz()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-base">
+                        <span>Start Assessment</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ACTIVE QUIZ INTERFACE -->
+        <section id="quizScreen" class="hidden space-y-6">
+            
+            <!-- Progress & Student Header Bar -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1.5 rounded-lg text-xs">
+                        <i class="fas fa-user-graduate mr-1"></i> <span id="displayStudentName">Student</span> (<span id="displayStudentId">ID</span>)
+                    </div>
+                    <span id="dayBadge" class="bg-amber-100 text-amber-800 font-bold px-3 py-1.5 rounded-lg text-xs">
+                        Day 1
+                    </span>
+                </div>
+
+                <div class="flex items-center space-x-4 flex-grow max-w-md">
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="progressBar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 2%"></div>
+                    </div>
+                    <span id="progressText" class="text-xs font-bold text-slate-600 whitespace-nowrap">1 / 48 Answered</span>
+                </div>
+
+                <div class="flex items-center space-x-3 text-xs font-bold">
+                    <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                        <i class="fas fa-check-circle mr-1"></i> <span id="liveScoreCorrect">0</span>
+                    </span>
+                    <span class="text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-200">
+                        <i class="fas fa-times-circle mr-1"></i> <span id="liveScoreWrong">0</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- LEFT COLUMN: Context Passage Reader (5 Cols) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-book-open text-amber-400"></i>
+                            <h3 class="font-bold text-sm">Itinerary Reading Context</h3>
+                        </div>
+                        <button onclick="readPassageContext()" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition flex items-center space-x-1">
+                            <i class="fas fa-volume-up text-amber-300"></i>
+                            <span>Listen to Day</span>
+                        </button>
+                    </div>
+                    <div id="passageContainer" class="p-5 text-sm sm:text-base leading-relaxed text-slate-700 passage-scroll max-h-[420px] overflow-y-auto space-y-4">
+                        <!-- Dynamically populated day paragraph with highlighted active blank -->
+                    </div>
+                    <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 text-xs text-slate-500 flex justify-between items-center">
+                        <span><i class="fas fa-lightbulb text-amber-500 mr-1"></i> Context updates automatically by Day</span>
+                        <span id="cueWordBadge" class="font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-semibold"></span>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Interactive Question Card & Feedback (7 Cols) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+                        
+                        <!-- Question Header -->
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-emerald-600 text-white font-extrabold text-sm px-3 py-1 rounded-lg">
+                                    Blank #<span id="questionNumberLabel">1</span>
+                                </span>
+                                <span id="grammarCategoryTag" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                                    Preposition
+                                </span>
+                            </div>
+                            <button onclick="speakCurrentQuestion()" id="speakBtn" class="text-emerald-700 hover:bg-emerald-50 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 border border-emerald-200">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Hear Question (UK Voice)</span>
+                            </button>
+                        </div>
+
+                        <!-- Focused Sentence Prompt -->
+                        <div class="mb-6">
+                            <p class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-1.5">Select the correct word or verb form for blank (<span id="promptBlankNum">1</span>):</p>
+                            <div id="focusedSentenceBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-base sm:text-lg font-medium text-slate-800 leading-relaxed">
+                                <!-- Focused sentence rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Clickable Matching / Multiple Choice Buttons -->
+                        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                            <!-- 4 Option Buttons injected dynamically -->
+                        </div>
+
+                        <!-- Instant Feedback & Bilingual Explanation Box (Hidden until answered) -->
+                        <div id="feedbackBox" class="hidden rounded-xl border-2 p-5 mb-6 transition-all duration-300">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <span id="feedbackIcon" class="text-xl"></span>
+                                    <h4 id="feedbackTitle" class="font-extrabold text-base"></h4>
+                                </div>
+                                <button onclick="speakExplanation()" class="text-xs bg-white/80 hover:bg-white px-2.5 py-1 rounded-md border border-slate-300 font-semibold text-slate-700 shadow-sm transition">
+                                    <i class="fas fa-volume-up mr-1 text-emerald-600"></i> Read Explanation
+                                </button>
+                            </div>
+                            
+                            <!-- English Explanation -->
+                            <div class="mb-3 bg-white/70 p-3.5 rounded-lg border border-black/5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+                                    <i class="fas fa-globe-europe mr-1 text-blue-600"></i> English Grammar Rationale
+                                </span>
+                                <p id="explanationEn" class="text-sm text-slate-800 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Amharic Explanation -->
+                            <div class="bg-white/70 p-3.5 rounded-lg border border-black/5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-1">
+                                    <i class="fas fa-language mr-1 text-emerald-600"></i> የአማርኛ ማብራሪያ (Amharic Explanation)
+                                </span>
+                                <p id="explanationAm" class="text-sm text-slate-800 leading-relaxed amharic-text"></p>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Footer Buttons -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                            <button id="prevBtn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-sm transition flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </button>
+
+                            <div class="flex items-center space-x-2">
+                                <button id="skipBtn" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition flex items-center space-x-2 shadow-sm">
+                                    <span id="nextBtnText">Next / Skip</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+
+                                <button id="submitQuizBtn" onclick="submitQuiz()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center space-x-2 shadow-md shadow-emerald-600/20">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Submit Quiz</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Jump Question Matrix (1 to 48) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <i class="fas fa-th mr-1"></i> Question Navigator (Jump to any blank 1–48)
+                            </span>
+                            <div class="flex items-center space-x-3 text-[11px] text-slate-500">
+                                <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1"></span> Correct</span>
+                                <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-red-500 mr-1"></span> Wrong</span>
+                                <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 mr-1"></span> Unanswered</span>
+                            </div>
+                        </div>
+                        <div id="questionGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+                            <!-- 48 Mini Jump Buttons -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS & EMAIL SUBMISSION SCREEN -->
+        <section id="resultsScreen" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-900 px-6 py-8 text-white text-center relative">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400 text-slate-900 text-3xl font-extrabold mb-3 shadow-lg">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Assessment Completed!</h2>
+                    <p class="text-emerald-200 text-sm mt-1">
+                        Student: <strong id="resStudentName" class="text-white"></strong> | ID: <strong id="resStudentId" class="text-white"></strong>
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Score Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                            <span class="text-xs font-bold uppercase text-slate-400">Final Score</span>
+                            <p id="resScoreFraction" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0 / 48</p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+                            <span class="text-xs font-bold uppercase text-emerald-600">Percentage</span>
+                            <p id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0%</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+                            <span class="text-xs font-bold uppercase text-amber-600">Grade</span>
+                            <p id="resGrade" class="text-2xl sm:text-3xl font-extrabold text-amber-700 mt-1">-</p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+                            <span class="text-xs font-bold uppercase text-blue-600">Answered</span>
+                            <p id="resAnsweredCount" class="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-1">0 / 48</p>
+                        </div>
+                    </div>
+
+                    <!-- Direct Email Submission Card -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-6">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <h3 class="text-lg font-extrabold text-emerald-950 flex items-center">
+                                    <i class="fas fa-envelope-open-text text-emerald-600 mr-2"></i> Send Official Score to Teacher
+                                </h3>
+                                <p class="text-xs sm:text-sm text-emerald-800">
+                                    Transmit your complete assessment report and item breakdown directly to <strong>mesayferedegn2@gmail.com</strong>.
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+                                <button onclick="sendScoreViaEmail()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center justify-center space-x-2 text-sm">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Send via Email App</span>
+                                </button>
+                                <button onclick="copyReportToClipboard()" class="bg-white hover:bg-slate-50 text-emerald-800 border border-emerald-300 font-bold px-4 py-3 rounded-xl transition flex items-center justify-center space-x-2 text-sm">
+                                    <i class="fas fa-copy"></i>
+                                    <span id="copyBtnText">Copy Report</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complete Completed Itinerary Review -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-slate-800">
+                                <i class="fas fa-file-alt text-emerald-600 mr-2"></i> Complete Review & Item Breakdown
+                            </h3>
+                            <button onclick="openTeacherModal()" class="text-xs font-bold text-indigo-600 hover:underline">
+                                View in Teacher Dashboard &rarr;
+                            </button>
+                        </div>
+                        <div id="detailedReviewList" class="space-y-3 max-h-[450px] overflow-y-auto pr-2 passage-scroll">
+                            <!-- All 48 items with user answer, correct answer, and bilingual rationales -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex justify-between items-center">
+                        <button onclick="resetQuizForNewStudent()" class="text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center space-x-2">
+                            <i class="fas fa-redo"></i>
+                            <span>Start New Student Session</span>
+                        </button>
+                        <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition flex items-center space-x-2">
+                            <i class="fas fa-print"></i>
+                            <span>Print / Save PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TEACHER DASHBOARD MODAL -->
+    <div id="teacherModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-amber-400 text-slate-900 p-2 rounded-lg font-bold">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Teacher Assessment Dashboard</h3>
+                        <p class="text-xs text-slate-400">Instructor Target Email: mesayferedegn2@gmail.com</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-white text-xl p-1">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 flex-grow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Recorded Student Submissions</h4>
+                        <p class="text-xs text-slate-500">All completed quizzes on this device are logged below for teacher review.</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="exportTeacherCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1.5">
+                            <i class="fas fa-file-csv"></i>
+                            <span>Export CSV</span>
+                        </button>
+                        <button onclick="clearTeacherRecords()" class="bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold px-3 py-2 rounded-lg transition">
+                            Clear Logs
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                <th class="py-3 px-4 font-bold">Student Name</th>
+                                <th class="py-3 px-4 font-bold">ID Number</th>
+                                <th class="py-3 px-4 font-bold">Score</th>
+                                <th class="py-3 px-4 font-bold">Percentage</th>
+                                <th class="py-3 px-4 font-bold">Timestamp</th>
+                                <th class="py-3 px-4 font-bold text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-200">
+                            <!-- Rows injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end">
+                <button onclick="closeTeacherModal()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-5 py-2 rounded-lg">
+                    Close Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            Interactive ESL Assessment Module &bull; Ethiopian Cultural Itinerary Cloze Exercise (Items 1–48)
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. COMPREHENSIVE 48-QUESTION DATASET WITH BILINGUAL EXPLANATIONS
+        // =========================================================================
+        const dayPassages = {
+            1: {
+                title: "Day 1: Arrival in Addis Ababa",
+                segments: [
+                    { text: "" }, { blank: 1 }, { text: " arrival " }, { blank: 2 }, { text: " Addis Ababa " }, { blank: 3 },
+                    { text: " Day 1, you " }, { blank: 4, cue: "(transfer)" }, { text: " " }, { blank: 5 },
+                    { text: " your hotel. The afternoon " }, { blank: 6, cue: "(be)" }, { text: " free " }, { blank: 7 },
+                    { text: " you " }, { blank: 8, cue: "(explore)" }, { text: " the local area. A welcome dinner " },
+                    { blank: 9, cue: "(provide)" }, { text: " " }, { blank: 10 },
+                    { text: " 7:00 PM, where local Ethiopian cuisine " }, { blank: 11, cue: "(serve)" }, { text: "." }
+                ]
+            },
+            2: {
+                title: "Day 2: Exploring the Capital & Entoto Mountains",
+                segments: [
+                    { text: "" }, { blank: 12 }, { text: " Day 2, " }, { blank: 13 }, { text: " breakfast, a guided tour " },
+                    { blank: 14 }, { text: " the National Museum " }, { blank: 15 }, { text: " Ethiopia and the Entoto Mountains " },
+                    { blank: 16, cue: "(conduct)" }, { text: ". Lunch " }, { blank: 17, cue: "(take)" }, { text: " place " },
+                    { blank: 18 }, { text: " a traditional Ethiopian restaurant. The afternoon " }, { blank: 19, cue: "(spend)" },
+                    { text: " " }, { blank: 20, cue: "(visit)" }, { text: " the Holy Trinity Cathedral and Merkato, Africa's largest open-air market." }
+                ]
+            },
+            3: {
+                title: "Day 3: Cultural Landmarks & Piassa District",
+                segments: [
+                    { text: "" }, { blank: 21 }, { text: " Day 3, this morning, the National Museum " }, { blank: 22 },
+                    { text: " Ethiopia and St. George's Cathedral " }, { blank: 23, cue: "(visit)" }, { text: ". You " },
+                    { blank: 24, cue: "(have)" }, { text: " free time " }, { blank: 25 }, { text: " " }, { blank: 26, cue: "(purchase)" },
+                    { text: " souvenirs. " }, { blank: 27 }, { text: " the afternoon, a leisurely stroll " }, { blank: 28 },
+                    { text: " the charming Piassa district " }, { blank: 29, cue: "(enjoy)" }, { text: " " }, { blank: 30 }, { text: " the group." }
+                ]
+            },
+            4: {
+                title: "Day 4: Journey to Bahir Dar",
+                segments: [
+                    { text: "" }, { blank: 31 }, { text: " Day 4, we " }, { blank: 32, cue: "(travel)" }, { text: " " },
+                    { blank: 33 }, { text: " domestic flight or comfortable bus " }, { blank: 34 }, { text: " Bahir Dar. " },
+                    { blank: 35 }, { text: " arrival, you " }, { blank: 36, cue: "(check)" }, { text: " " }, { blank: 37 },
+                    { text: " your new hotel. The remainder " }, { blank: 38 }, { text: " the day " }, { blank: 39, cue: "(be)" },
+                    { text: " " }, { blank: 40 }, { text: " your leisure." }
+                ]
+            },
+            5: {
+                title: "Day 5: Lake Tana, Blue Nile Falls & Local Art",
+                segments: [
+                    { text: "Finally, " }, { blank: 41 }, { text: " Day 5, a guided walking tour " }, { blank: 42 },
+                    { text: " Bahir Dar's historic center " }, { blank: 43, cue: "(lead)" }, { text: ", " }, { blank: 44, cue: "(include)" },
+                    { text: " visits " }, { blank: 45 }, { text: " Lake Tana and the Blue Nile Falls. The afternoon " },
+                    { blank: 46, cue: "(dedicate)" }, { text: " " }, { blank: 47 }, { text: " art exploration " },
+                    { blank: 48 }, { text: " a local artisan market." }
+                ]
+            }
+        };
+
+        const quizQuestions = [
+            // DAY 1
+            {
+                id: 1, day: 1, category: "Preposition of Time/Sequence", cue: "",
+                sentence: "(1) __________ arrival in Addis Ababa on Day 1, you will be transferred to your hotel.",
+                options: ["Upon", "During", "Since", "Between"],
+                correct: "Upon",
+                en: "'Upon' (or 'On') is the standard formal preposition used with 'arrival' to mean 'immediately after arriving'.",
+                am: "'Upon' (ወይም 'On') 'arrival' ከሚለው ቃል ጋር በመሆን 'እንደደረሱ ወዲያውኑ' የሚል መደበኛ ትርጉም ይሰጣል።"
+            },
+            {
+                id: 2, day: 1, category: "Preposition of Place", cue: "",
+                sentence: "Upon arrival (2) __________ Addis Ababa on Day 1, you will be transferred to your hotel.",
+                options: ["in", "at", "to", "on"],
+                correct: "in",
+                en: "We use 'arrive in' (or 'arrival in') for large geographical destinations such as cities and countries (Addis Ababa).",
+                am: "ለትላልቅ ከተሞች እና ሀገራት (ለምሳሌ አዲስ አበባ) 'arrive in' ወይም 'arrival in' የሚለውን መስተዋድድ እንጠቀማለን።"
+            },
+            {
+                id: 3, day: 1, category: "Preposition of Time", cue: "",
+                sentence: "Upon arrival in Addis Ababa (3) __________ Day 1, you will be transferred to your hotel.",
+                options: ["on", "in", "at", "by"],
+                correct: "on",
+                en: "Specific days and numbered itinerary days always take the preposition 'on' (on Day 1, on Monday).",
+                am: "ለተወሰኑ ቀናት እና በቁጥር ለተገለጹ የጉዞ ቀናት ሁልጊዜ 'on' የሚለውን መስተዋድድ እንጠቀማለን (on Day 1)።"
+            },
+            {
+                id: 4, day: 1, category: "Future Passive Voice", cue: "(transfer)",
+                sentence: "Upon arrival in Addis Ababa on Day 1, you (4) ______________________ (transfer) to your hotel.",
+                options: ["will be transferred", "will transfer", "are transferring", "transferred"],
+                correct: "will be transferred",
+                en: "In a tour itinerary, future passive ('will be + past participle') is used because the tour company transfers the guests.",
+                am: "በጉዞ መርሃ ግብር ውስጥ እንግዶቹ በአስጎብኚው ስለሚወሰዱ የወደፊት ተገብሮ ግስ ('will be transferred') እንጠቀማለን።"
+            },
+            {
+                id: 5, day: 1, category: "Preposition of Direction", cue: "",
+                sentence: "Upon arrival in Addis Ababa on Day 1, you will be transferred (5) __________ your hotel.",
+                options: ["to", "at", "in", "for"],
+                correct: "to",
+                en: "The verb 'transfer' takes the preposition 'to' to indicate the destination of movement.",
+                am: "'transfer' የሚለው ግስ መድረሻ ቦታን ለማመልከት 'to' ከሚለው መስተዋድድ ጋር አብሮ ይሄዳል።"
+            },
+            {
+                id: 6, day: 1, category: "Future Simple Tense", cue: "(be)",
+                sentence: "The afternoon (6) ____________ (be) free for you to explore the local area.",
+                options: ["will be", "was", "has been", "were"],
+                correct: "will be",
+                en: "Itineraries describe scheduled future events; therefore, the future simple form 'will be' is required.",
+                am: "የጉዞ መርሃ ግብሮች ወደፊት የሚፈጸሙ ክንውኖችን ስለሚገልጹ 'will be' የሚለውን የወደፊት ጊዜ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 7, day: 1, category: "Preposition of Purpose/Beneficiary", cue: "",
+                sentence: "The afternoon will be free (7) __________ you to explore the local area.",
+                options: ["for", "to", "with", "of"],
+                correct: "for",
+                en: "The structure 'adjective + for + object + to-infinitive' ('free for you to explore') introduces the person performing the action.",
+                am: "ድርጊቱን የሚፈጽመውን ሰው ለማስተዋወቅ 'free for you to explore' የሚለውን ሰዋሰዋዊ መዋቅር እንጠቀማለን።"
+            },
+            {
+                id: 8, day: 1, category: "Infinitive of Purpose", cue: "(explore)",
+                sentence: "The afternoon will be free for you (8) ________________ (explore) the local area.",
+                options: ["to explore", "exploring", "explored", "explore"],
+                correct: "to explore",
+                en: "Following 'free for you', the full infinitive ('to explore') expresses the purpose of the free time.",
+                am: "'free for you' ከሚለው ሐረግ ቀጥሎ የነፃ ጊዜውን ዓላማ ለመግለጽ 'to explore' የሚለውን ሙሉ ኢንፊኒቲቭ እንጠቀማለን።"
+            },
+            {
+                id: 9, day: 1, category: "Future Passive Voice", cue: "(provide)",
+                sentence: "A welcome dinner (9) ______________________ (provide) at 7:00 PM...",
+                options: ["will be provided", "will provide", "provides", "is providing"],
+                correct: "will be provided",
+                en: "Since the dinner cannot provide itself, the future passive voice ('will be provided') is grammatically necessary.",
+                am: "እራቱ በራሱ ስለማይቀርብና በአዘጋጆቹ ስለሚቀርብ 'will be provided' የሚለውን የወደፊት ተገብሮ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 10, day: 1, category: "Preposition of Clock Time", cue: "",
+                sentence: "A welcome dinner will be provided (10) __________ 7:00 PM...",
+                options: ["at", "on", "in", "for"],
+                correct: "at",
+                en: "Exact clock times always require the preposition 'at' (at 7:00 PM).",
+                am: "ትክክለኛ የሰዓት ቆጠራዎችን ለመግለጽ ሁልጊዜ 'at' የሚለውን መስተዋድድ እንጠቀማለን (at 7:00 PM)።"
+            },
+            {
+                id: 11, day: 1, category: "Future Passive Voice", cue: "(serve)",
+                sentence: "...where local Ethiopian cuisine (11) ______________________ (serve).",
+                options: ["will be served", "will serve", "served", "serving"],
+                correct: "will be served",
+                en: "Cuisine is served by the restaurant staff, requiring the future passive construction 'will be served'.",
+                am: "ምግቡ በምግብ ቤቱ ሰራተኞች የሚቀርብ ስለሆነ 'will be served' የሚለውን ተገብሮ ግስ እንጠቀማለን።"
+            },
+
+            // DAY 2
+            {
+                id: 12, day: 2, category: "Preposition of Time", cue: "",
+                sentence: "(12) __________ Day 2, after breakfast, a guided tour of the National Museum...",
+                options: ["On", "In", "At", "During"],
+                correct: "On",
+                en: "Just like Day 1, specific days of a schedule take the preposition 'On' ('On Day 2').",
+                am: "ልክ እንደ መጀመሪያው ቀን፣ ለተወሰኑ የጉዞ ቀናት 'On' የሚለውን መስተዋድድ እንጠቀማለን ('On Day 2')።"
+            },
+            {
+                id: 13, day: 2, category: "Preposition of Sequence", cue: "",
+                sentence: "On Day 2, (13) __________ breakfast, a guided tour of the National Museum...",
+                options: ["after", "since", "until", "on"],
+                correct: "after",
+                en: "'After' logically sequences the morning tour following the breakfast meal.",
+                am: "ቁርስ ከተበላ በኋላ ጉብኝቱ እንደሚቀጥል በቅደም ተከተል ለማሳየት 'after' እንጠቀማለን።"
+            },
+            {
+                id: 14, day: 2, category: "Preposition of Association", cue: "",
+                sentence: "...a guided tour (14) __________ the National Museum of Ethiopia and the Entoto Mountains...",
+                options: ["of", "in", "at", "for"],
+                correct: "of",
+                en: "The noun phrase 'a guided tour of [a place]' uses 'of' to specify what is being toured.",
+                am: "የሚጎበኘውን ቦታ ለመለየት 'a guided tour of' የሚለውን ቋሚ የመስተዋድድ ጥምረት እንጠቀማለን።"
+            },
+            {
+                id: 15, day: 2, category: "Preposition of Origin/Belonging", cue: "",
+                sentence: "...the National Museum (15) __________ Ethiopia and the Entoto Mountains will be conducted.",
+                options: ["of", "in", "from", "at"],
+                correct: "of",
+                en: "The official proper name of the institution is the 'National Museum of Ethiopia'.",
+                am: "የተቋሙ ትክክለኛ መጠሪያ 'National Museum of Ethiopia' ስለሆነ 'of' እንጠቀማለን።"
+            },
+            {
+                id: 16, day: 2, category: "Future Passive Voice", cue: "(conduct)",
+                sentence: "...a guided tour of the National Museum of Ethiopia and the Entoto Mountains (16) ______________________ (conduct).",
+                options: ["will be conducted", "will conduct", "conducted", "are conducted"],
+                correct: "will be conducted",
+                en: "The subject 'a guided tour' is singular and passive (it is led by guides), requiring 'will be conducted'.",
+                am: "'a guided tour' ነጠላ ባለቤት ሲሆን በአስጎብኚዎች የሚመራ ስለሆነ 'will be conducted' የሚል ተገብሮ ግስ ይወስዳል።"
+            },
+            {
+                id: 17, day: 2, category: "Future Active Idiom", cue: "(take)",
+                sentence: "Lunch (17) ____________________ (take) place at a traditional Ethiopian restaurant.",
+                options: ["will take", "will be taken", "takes place in", "taking"],
+                correct: "will take",
+                en: "'Take place' is an intransitive phrasal idiom meaning 'happen/occur' and is never used in the passive voice.",
+                am: "'Take place' ማለት 'ይካሄዳል/ይከናወናል' ማለት ሲሆን ተገብሮ (passive) ስለማይሆን 'will take' እንጠቀማለን።"
+            },
+            {
+                id: 18, day: 2, category: "Preposition of Specific Location", cue: "",
+                sentence: "Lunch will take place (18) __________ a traditional Ethiopian restaurant.",
+                options: ["at", "on", "to", "by"],
+                correct: "at",
+                en: "'At' is used to designate a specific venue or establishment where an event occurs ('at a restaurant').",
+                am: "አንድ ክንውን የሚካሄድበትን የተወሰነ ቦታ ወይም ምግብ ቤት ለማመልከት 'at' እንጠቀማለን።"
+            },
+            {
+                id: 19, day: 2, category: "Future Passive Voice", cue: "(spend)",
+                sentence: "The afternoon (19) ____________________ (spend) visiting the Holy Trinity Cathedral...",
+                options: ["will be spent", "will spend", "spent", "is spending"],
+                correct: "will be spent",
+                en: "Time ('The afternoon') is spent by travelers, requiring the future passive 'will be spent' (irregular past participle of spend).",
+                am: "ጊዜ ('The afternoon') በተጓዦች የሚሳለፍ ስለሆነ 'will be spent' የሚለውን ተገብሮ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 20, day: 2, category: "Gerund (-ing form)", cue: "(visit)",
+                sentence: "The afternoon will be spent (20) ________________ (visit) the Holy Trinity Cathedral and Merkato...",
+                options: ["visiting", "to visit", "visited", "visit"],
+                correct: "visiting",
+                en: "The expression 'spend time + -ing' always requires a gerund ('visiting'), never an infinitive.",
+                am: "'spend time' ከሚለው ሐረግ ቀጥሎ ሁልጊዜ '-ing' ያለው ግስ ('visiting') መጠቀም ግዴታ ነው።"
+            },
+
+            // DAY 3
+            {
+                id: 21, day: 3, category: "Preposition of Time", cue: "",
+                sentence: "(21) __________ Day 3, this morning, the National Museum of Ethiopia...",
+                options: ["On", "In", "At", "To"],
+                correct: "On",
+                en: "'On' is used before specific calendar or itinerary days ('On Day 3').",
+                am: "ለተወሰኑ የጉዞ ቀናት ('On Day 3') ሁልጊዜ 'On' የሚለውን መስተዋድድ እንጠቀማለን።"
+            },
+            {
+                id: 22, day: 3, category: "Preposition of Belonging", cue: "",
+                sentence: "...this morning, the National Museum (22) __________ Ethiopia and St. George's Cathedral...",
+                options: ["of", "at", "for", "with"],
+                correct: "of",
+                en: "'Of' connects the museum to the country it belongs to ('National Museum of Ethiopia').",
+                am: "ሙዚየሙ የኢትዮጵያ መሆኑን ለማመልከት 'National Museum of Ethiopia' በሚል 'of' እንጠቀማለን።"
+            },
+            {
+                id: 23, day: 3, category: "Future Passive Voice", cue: "(visit)",
+                sentence: "...the National Museum of Ethiopia and St. George's Cathedral (23) ____________________ (visit).",
+                options: ["will be visited", "will visit", "visiting", "has visited"],
+                correct: "will be visited",
+                en: "These landmarks are the receivers of the action, so future passive 'will be visited' is required.",
+                am: "እነዚህ ታሪካዊ ቦታዎች የሚጎበኙ ስለሆኑ 'will be visited' የሚለውን ተገብሮ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 24, day: 3, category: "Future Simple Active", cue: "(have)",
+                sentence: "You (24) ____________________ (have) free time to purchase souvenirs.",
+                options: ["will have", "will be had", "having", "had"],
+                correct: "will have",
+                en: "'You' is the active subject possessing the free time, so the active future 'will have' is correct.",
+                am: "'You' (እናንተ) ነፃ ጊዜ የሚኖራችሁ ባለቤቶች ስለሆናችሁ 'will have' የሚለውን ንቁ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 25, day: 3, category: "Preposition / Infinitive Marker", cue: "",
+                sentence: "You will have free time (25) __________ (26) ________________ (purchase) souvenirs.",
+                options: ["in order", "for", "by", "at"],
+                correct: "in order",
+                en: "Because blank 26 holds the infinitive 'to purchase', 'in order' ('in order to purchase') cleanly expresses purpose across two blanks.",
+                am: "ዓላማን ለመግለጽ ከ 'to purchase' በፊት 'in order' ('in order to purchase') የሚለውን ሐረግ እንጠቀማለን።"
+            },
+            {
+                id: 26, day: 3, category: "Infinitive of Purpose", cue: "(purchase)",
+                sentence: "You will have free time in order (26) ________________ (purchase) souvenirs.",
+                options: ["to purchase", "purchasing", "purchased", "purchase"],
+                correct: "to purchase",
+                en: "Following 'free time' or 'in order', the full infinitive 'to purchase' is required to state the goal.",
+                am: "የነፃ ጊዜውን ዓላማ ለመግለጽ 'to purchase' የሚለውን ሙሉ ኢንፊኒቲቭ እንጠቀማለን።"
+            },
+            {
+                id: 27, day: 3, category: "Preposition of Part of Day", cue: "",
+                sentence: "(27) __________ the afternoon, a leisurely stroll through the charming Piassa district...",
+                options: ["In", "On", "At", "By"],
+                correct: "In",
+                en: "Parts of the day (morning, afternoon, evening) always take the preposition 'In' ('In the afternoon').",
+                am: "የቀን ክፍሎችን (ጠዋት፣ ከሰዓት፣ ምሽት) ለመግለጽ ሁልጊዜ 'In' እንጠቀማለን ('In the afternoon')።"
+            },
+            {
+                id: 28, day: 3, category: "Preposition of Movement", cue: "",
+                sentence: "In the afternoon, a leisurely stroll (28) __________ the charming Piassa district...",
+                options: ["through", "on", "at", "from"],
+                correct: "through",
+                en: "'Stroll through' describes walking relaxedly from one side or part of a neighborhood/district to another.",
+                am: "በአንድ ሰፈር ወይም አካባቢ ውስጥ እየተዘዋወሩ በእግር መንሸራሸርን ለመግለጽ 'stroll through' እንጠቀማለን።"
+            },
+            {
+                id: 29, day: 3, category: "Future Passive Voice", cue: "(enjoy)",
+                sentence: "...a leisurely stroll through the charming Piassa district (29) ____________________ (enjoy) by the group.",
+                options: ["will be enjoyed", "will enjoy", "enjoyed", "are enjoying"],
+                correct: "will be enjoyed",
+                en: "The presence of the agent 'by the group' confirms that the passive voice ('will be enjoyed') is required.",
+                am: "በዓረፍተ ነገሩ መጨረሻ 'by the group' ስላለ ተገብሮ ግስ ('will be enjoyed') መጠቀም አለብን።"
+            },
+            {
+                id: 30, day: 3, category: "Passive Agent Preposition", cue: "",
+                sentence: "...a leisurely stroll through the charming Piassa district will be enjoyed (30) __________ the group.",
+                options: ["by", "with", "from", "of"],
+                correct: "by",
+                en: "In passive sentences, the preposition 'by' introduces the person or group performing the action.",
+                am: "በተገብሮ (passive) ዓረፍተ ነገር ውስጥ ድርጊቱን የፈጸመውን አካል ለማስተዋወቅ 'by' እንጠቀማለን።"
+            },
+
+            // DAY 4
+            {
+                id: 31, day: 4, category: "Preposition of Time", cue: "",
+                sentence: "(31) __________ Day 4, we will travel by domestic flight or comfortable bus to Bahir Dar.",
+                options: ["On", "In", "At", "For"],
+                correct: "On",
+                en: "Specific days of the itinerary take 'On' ('On Day 4').",
+                am: "ለተወሰኑ የጉዞ ቀናት ('On Day 4') ሁልጊዜ 'On' እንጠቀማለን።"
+            },
+            {
+                id: 32, day: 4, category: "Future Simple Active", cue: "(travel)",
+                sentence: "On Day 4, we (32) ____________________ (travel) by domestic flight or comfortable bus to Bahir Dar.",
+                options: ["will travel", "will be traveled", "traveled", "are traveled"],
+                correct: "will travel",
+                en: "'We' is the active subject performing the travel, and 'travel' is an intransitive verb here, so use 'will travel'.",
+                am: "'We' (እኛ) ጉዞውን የምናደርግ ንቁ ባለቤቶች ስለሆንን 'will travel' እንጠቀማለን።"
+            },
+            {
+                id: 33, day: 4, category: "Preposition of Transport", cue: "",
+                sentence: "On Day 4, we will travel (33) __________ domestic flight or comfortable bus to Bahir Dar.",
+                options: ["by", "on", "in", "with"],
+                correct: "by",
+                en: "Modes of transportation without an article ('domestic flight', 'bus', 'car') always take 'by'.",
+                am: "የመጓጓዣ ዘዴዎችን (በአውሮፕላን፣ በአውቶቡስ) ያለ article ስንገልጽ ሁልጊዜ 'by' እንጠቀማለን።"
+            },
+            {
+                id: 34, day: 4, category: "Preposition of Destination", cue: "",
+                sentence: "On Day 4, we will travel by domestic flight or comfortable bus (34) __________ Bahir Dar.",
+                options: ["to", "in", "at", "into"],
+                correct: "to",
+                en: "'Travel to [destination]' uses 'to' to indicate the endpoint of the journey (Bahir Dar).",
+                am: "የጉዞውን መድረሻ ከተማ (ባህር ዳር) ለማመልከት 'travel to' እንጠቀማለን።"
+            },
+            {
+                id: 35, day: 4, category: "Preposition of Sequence", cue: "",
+                sentence: "(35) __________ arrival, you will check into your new hotel.",
+                options: ["Upon", "At", "In", "Since"],
+                correct: "Upon",
+                en: "'Upon arrival' (or 'On arrival') is an idiomatic prepositional phrase meaning 'as soon as you arrive'.",
+                am: "'Upon arrival' ማለት 'እንደደረሱ ወዲያውኑ' የሚል ትርጉም ያለው ቋሚ አገላለጽ ነው።"
+            },
+            {
+                id: 36, day: 4, category: "Future Simple Active", cue: "(check)",
+                sentence: "Upon arrival, you (36) ____________________ (check) into your new hotel.",
+                options: ["will check", "will be checked", "checked", "checking"],
+                correct: "will check",
+                en: "Guests actively register at a hotel ('check into'), so the active future form 'will check' is used.",
+                am: "እንግዶች ራሳቸው ሆቴል ስለሚገቡ ('check into') 'will check' የሚለውን ንቁ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 37, day: 4, category: "Phrasal Verb Preposition", cue: "",
+                sentence: "Upon arrival, you will check (37) __________ your new hotel.",
+                options: ["into", "on", "at", "by"],
+                correct: "into",
+                en: "The phrasal verb 'check into' (or 'check in at') means to register upon arriving at a hotel.",
+                am: "ሆቴል ደርሶ መመዝገብን ለመግለጽ 'check into' የሚለውን ጥምር ግስ እንጠቀማለን።"
+            },
+            {
+                id: 38, day: 4, category: "Preposition of Partitive", cue: "",
+                sentence: "The remainder (38) __________ the day will be at your leisure.",
+                options: ["of", "in", "on", "for"],
+                correct: "of",
+                en: "'The remainder of [a time period]' uses 'of' to show what the remaining portion belongs to.",
+                am: "የቀኑን ቀሪ ክፍል ለመግለጽ 'The remainder of the day' በሚል 'of' እንጠቀማለን።"
+            },
+            {
+                id: 39, day: 4, category: "Future Simple Tense", cue: "(be)",
+                sentence: "The remainder of the day (39) ____________ (be) at your leisure.",
+                options: ["will be", "were", "are", "been"],
+                correct: "will be",
+                en: "'The remainder' is a singular noun referring to future schedule time, requiring 'will be'.",
+                am: "'The remainder' ነጠላ ስም ሲሆን ስለ ወደፊት መርሃ ግብር ስለሚናገር 'will be' እንጠቀማለን።"
+            },
+            {
+                id: 40, day: 4, category: "Idiomatic Preposition", cue: "",
+                sentence: "The remainder of the day will be (40) __________ your leisure.",
+                options: ["at", "in", "on", "with"],
+                correct: "at",
+                en: "'At your leisure' is a fixed English idiom meaning 'whenever you wish / in your own free time'.",
+                am: "'At your leisure' ማለት 'እንደፈለጋችሁ / በራሳችሁ ነፃ ጊዜ' የሚል ቋሚ የእንግሊዝኛ ፈሊጥ ነው።"
+            },
+
+            // DAY 5
+            {
+                id: 41, day: 5, category: "Preposition of Time", cue: "",
+                sentence: "Finally, (41) __________ Day 5, a guided walking tour of Bahir Dar's historic center...",
+                options: ["on", "in", "at", "by"],
+                correct: "on",
+                en: "Specific days ('on Day 5') consistently require the preposition 'on'.",
+                am: "ለተወሰኑ የጉዞ ቀናት ('on Day 5') ሁልጊዜ 'on' የሚለውን መስተዋድድ እንጠቀማለን።"
+            },
+            {
+                id: 42, day: 5, category: "Preposition of Association", cue: "",
+                sentence: "...a guided walking tour (42) __________ Bahir Dar's historic center will be led...",
+                options: ["of", "to", "on", "with"],
+                correct: "of",
+                en: "As seen in item 14, 'a tour of [a location]' uses 'of' to specify the area explored.",
+                am: "የሚጎበኘውን አካባቢ ለመለየት 'a guided walking tour of' የሚለውን መስተዋድድ እንጠቀማለን።"
+            },
+            {
+                id: 43, day: 5, category: "Future Passive Voice", cue: "(lead)",
+                sentence: "...a guided walking tour of Bahir Dar's historic center (43) ____________________ (lead)...",
+                options: ["will be led", "will lead", "will be leaded", "leading"],
+                correct: "will be led",
+                en: "The tour is guided by a leader (passive), and the irregular past participle of 'lead' is 'led' (never 'leaded').",
+                am: "ጉብኝቱ በአስጎብኚ የሚመራ ስለሆነና የ 'lead' የ-past participle ቅርጽ 'led' ስለሆነ 'will be led' እንጠቀማለን።"
+            },
+            {
+                id: 44, day: 5, category: "Present Participle Clause", cue: "(include)",
+                sentence: "...a guided walking tour of Bahir Dar's historic center will be led, (44) ________________ (include) visits...",
+                options: ["including", "included", "will include", "include"],
+                correct: "including",
+                en: "After a comma, the participial preposition 'including' smoothly introduces examples or components of the tour.",
+                am: "ከነጠላ ሰረዝ (comma) ቀጥሎ የጉብኝቱን ዝርዝር ክፍሎች ለማስተዋወቅ 'including' እንጠቀማለን።"
+            },
+            {
+                id: 45, day: 5, category: "Preposition with 'Visits'", cue: "",
+                sentence: "...including visits (45) __________ Lake Tana and the Blue Nile Falls.",
+                options: ["to", "at", "in", "on"],
+                correct: "to",
+                en: "When 'visit' is used as a noun ('visits to'), it takes the preposition 'to' before the destination.",
+                am: "'visit' እንደ ስም (noun) ሲያገለግል ('visits to') ከመድረሻ ቦታው በፊት 'to' የሚለውን መስተዋድድ ይወስዳል።"
+            },
+            {
+                id: 46, day: 5, category: "Future Passive Voice", cue: "(dedicate)",
+                sentence: "The afternoon (46) ____________________ (dedicate) to art exploration at a local artisan market.",
+                options: ["will be dedicated", "will dedicate", "dedicated", "dedicating"],
+                correct: "will be dedicated",
+                en: "The afternoon is set aside by the itinerary planners, requiring the future passive 'will be dedicated'.",
+                am: "ከሰዓት በኋላ ያለው ጊዜ በመርሃ ግብሩ የተመደበ ስለሆነ 'will be dedicated' የሚል ተገብሮ ግስ እንጠቀማለን።"
+            },
+            {
+                id: 47, day: 5, category: "Dependent Preposition", cue: "",
+                sentence: "The afternoon will be dedicated (47) __________ art exploration at a local artisan market.",
+                options: ["to", "for", "on", "with"],
+                correct: "to",
+                en: "The verb 'dedicate' is always paired with the dependent preposition 'to' ('dedicated to + noun').",
+                am: "'dedicate' የሚለው ግስ ሁልጊዜ 'to' ከሚለው መስተዋድድ ጋር ('dedicated to') አብሮ ይሄዳል።"
+            },
+            {
+                id: 48, day: 5, category: "Preposition of Specific Location", cue: "",
+                sentence: "The afternoon will be dedicated to art exploration (48) __________ a local artisan market.",
+                options: ["at", "on", "to", "into"],
+                correct: "at",
+                en: "'At' indicates a specific gathering point, venue, or marketplace ('at a local artisan market').",
+                am: "የተወሰነ የገበያ ቦታን ወይም መገኛን ለማመልከት 'at' እንጠቀማለን ('at a local artisan market')።"
+            }
+        ];
+
+        // =========================================================================
+        // 2. APPLICATION STATE & BRITISH FEMALE NARRATOR ENGINE
+        // =========================================================================
+        let state = {
+            studentName: "",
+            studentId: "",
+            currentIndex: 0,
+            answers: {}, // { questionId: { selected: string, isCorrect: boolean } }
+            autoNarrator: true,
+            submitted: false
+        };
+
+        let britishFemaleVoice = null;
+
+        function loadBritishFemaleVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            // Priority list for British Female Voices across Chrome, Edge, Safari, Windows, macOS
+            const preferredNames = [
+                "Google UK English Female",
+                "Microsoft Libby Online (Natural) - English (United Kingdom)",
+                "Microsoft Sonia Online (Natural) - English (United Kingdom)",
+                "Microsoft Hazel - English (United Kingdom)",
+                "Microsoft Susan - English (United Kingdom)",
+                "Kate",
+                "Serena",
+                "Stephanie",
+                "Martha"
+            ];
+
+            for (const name of preferredNames) {
+                const match = voices.find(v => v.name.includes(name));
+                if (match) {
+                    britishFemaleVoice = match;
+                    return;
+                }
+            }
+
+            // Fallback: any en-GB voice that isn't explicitly male
+            const gbVoices = voices.filter(v => v.lang.includes('en-GB') || v.lang.includes('en_GB'));
+            const nonMaleGb = gbVoices.find(v => !/male|daniel|george|ryan|arthur|oliver/i.test(v.name));
+            britishFemaleVoice = nonMaleGb || gbVoices[0] || voices.find(v => v.lang.startsWith('en'));
+        }
+
+        if ('speechSynthesis' in window) {
+            loadBritishFemaleVoice();
+            window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            
+            // Clean underscores or blank markers for natural speech
+            const cleanText = text
+                .replace(/\(\d+\)\s*_+/g, "blank")
+                .replace(/_+/g, "blank");
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            if (!britishFemaleVoice) loadBritishFemaleVoice();
+            if (britishFemaleVoice) {
+                utterance.voice = britishFemaleVoice;
+            }
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.05;
+
+            const icon = document.getElementById('narratorIcon');
+            if (icon) icon.classList.add('speaking-indicator');
+            utterance.onend = () => {
+                if (icon) icon.classList.remove('speaking-indicator');
+            };
+            utterance.onerror = () => {
+                if (icon) icon.classList.remove('speaking-indicator');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleAutoNarrator() {
+            state.autoNarrator = !state.autoNarrator;
+            const statusText = document.getElementById('narratorStatusText');
+            const icon = document.getElementById('narratorIcon');
+            if (state.autoNarrator) {
+                statusText.textContent = "British Narrator: ON";
+                icon.className = "fas fa-volume-up";
+                speakCurrentQuestion();
+            } else {
+                statusText.textContent = "British Narrator: OFF";
+                icon.className = "fas fa-volume-mute text-slate-400";
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakCurrentQuestion() {
+            const q = quizQuestions[state.currentIndex];
+            if (!q) return;
+            const spokenSentence = q.sentence.replace(/\(\d+\)\s*_+/g, "blank number " + q.id);
+            speakText(`Question ${q.id}. ${spokenSentence}`);
+        }
+
+        function speakExplanation() {
+            const q = quizQuestions[state.currentIndex];
+            if (!q) return;
+            speakText(`The correct answer is ${q.correct}. ${q.en}`);
+        }
+
+        function readPassageContext() {
+            const q = quizQuestions[state.currentIndex];
+            const passage = dayPassages[q.day];
+            let fullText = passage.title + ". ";
+            passage.segments.forEach(seg => {
+                if (seg.text !== undefined) {
+                    fullText += seg.text;
+                } else if (seg.blank) {
+                    const ans = state.answers[seg.blank];
+                    fullText += ans ? ans.selected : `blank ${seg.blank}`;
+                }
+            });
+            speakText(fullText);
+        }
+
+        // =========================================================================
+        // 3. QUIZ INITIALIZATION & NAVIGATION
+        // =========================================================================
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const idInput = document.getElementById('studentId').value.trim();
+            const errorMsg = document.getElementById('idErrorMsg');
+
+            if (!nameInput || !idInput) {
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+            errorMsg.classList.add('hidden');
+
+            state.studentName = nameInput;
+            state.studentId = idInput;
+            state.currentIndex = 0;
+
+            document.getElementById('displayStudentName').textContent = state.studentName;
+            document.getElementById('displayStudentId').textContent = state.studentId;
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            buildQuestionGrid();
+            renderQuestion(0);
+
+            if (state.autoNarrator) {
+                speakText(`Welcome ${state.studentName}. Let us begin Question 1.`);
+                setTimeout(() => speakCurrentQuestion(), 2200);
+            }
+        }
+
+        function buildQuestionGrid() {
+            const grid = document.getElementById('questionGrid');
+            grid.innerHTML = '';
+            quizQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${idx}`;
+                btn.textContent = q.id;
+                btn.onclick = () => renderQuestion(idx);
+                btn.className = "h-8 rounded-md text-xs font-bold border transition flex items-center justify-center bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateQuestionGrid() {
+            quizQuestions.forEach((q, idx) => {
+                const btn = document.getElementById(`grid-btn-${idx}`);
+                if (!btn) return;
+                const ans = state.answers[q.id];
+                let baseClass = "h-8 rounded-md text-xs font-bold border transition flex items-center justify-center ";
+
+                if (idx === state.currentIndex) {
+                    baseClass += "ring-2 ring-amber-400 ring-offset-1 ";
+                }
+
+                if (ans) {
+                    if (ans.isCorrect) {
+                        baseClass += "bg-emerald-500 text-white border-emerald-600";
+                    } else {
+                        baseClass += "bg-red-500 text-white border-red-600";
+                    }
+                } else {
+                    baseClass += idx === state.currentIndex 
+                        ? "bg-slate-800 text-white border-slate-900" 
+                        : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+                }
+                btn.className = baseClass;
+            });
+        }
+
+        function renderPassageContext(q) {
+            const passage = dayPassages[q.day];
+            const container = document.getElementById('passageContainer');
+            
+            let html = `<h4 class="font-extrabold text-emerald-800 text-base border-b border-slate-200 pb-2">${passage.title}</h4>`;
+            html += `<p class="leading-8 text-slate-700">`;
+
+            passage.segments.forEach(seg => {
+                if (seg.text !== undefined) {
+                    html += seg.text;
+                } else if (seg.blank) {
+                    const bNum = seg.blank;
+                    const ans = state.answers[bNum];
+                    const isCurrent = (bNum === q.id);
+                    const cueStr = seg.cue ? ` <span class="text-xs font-normal text-slate-500">${seg.cue}</span>` : '';
+
+                    if (ans) {
+                        const statusClass = ans.isCorrect ? 'blank-answered-correct' : 'blank-answered-wrong';
+                        const activeRing = isCurrent ? 'ring-2 ring-amber-400' : '';
+                        html += `<span onclick="renderQuestion(${bNum - 1})" class="cursor-pointer px-2 py-0.5 rounded font-bold text-xs sm:text-sm ${statusClass} ${activeRing}" title="Click to jump to Blank #${bNum}">(${bNum}) ${ans.selected}</span>`;
+                    } else if (isCurrent) {
+                        html += `<span class="blank-highlight text-xs sm:text-sm">(${bNum}) __________</span>${cueStr}`;
+                    } else {
+                        html += `<span onclick="renderQuestion(${bNum - 1})" class="cursor-pointer text-slate-500 hover:text-emerald-700 font-semibold underline decoration-dotted px-1" title="Jump to Blank #${bNum}">(${bNum}) _____</span>${cueStr}`;
+                    }
+                }
+            });
+
+            html += `</p>`;
+            container.innerHTML = html;
+
+            const cueBadge = document.getElementById('cueWordBadge');
+            if (q.cue) {
+                cueBadge.textContent = `Base Word Cue: ${q.cue}`;
+                cueBadge.classList.remove('hidden');
+            } else {
+                cueBadge.textContent = "Context Preposition / Connector";
+            }
+        }
+
+        function renderQuestion(index) {
+            if (index < 0 || index >= quizQuestions.length) return;
+            state.currentIndex = index;
+            const q = quizQuestions[index];
+            const existingAnswer = state.answers[q.id];
+
+            // Update Badges & Headers
+            document.getElementById('dayBadge').textContent = `Day ${q.day}`;
+            document.getElementById('questionNumberLabel').textContent = q.id;
+            document.getElementById('promptBlankNum').textContent = q.id;
+            document.getElementById('grammarCategoryTag').textContent = q.category;
+
+            // Render Context Passage
+            renderPassageContext(q);
+
+            // Render Focused Sentence
+            const focusedBox = document.getElementById('focusedSentenceBox');
+            if (existingAnswer) {
+                const badgeColor = existingAnswer.isCorrect ? 'text-emerald-700 bg-emerald-100 border-emerald-400' : 'text-red-700 bg-red-100 border-red-400';
+                const replacedSentence = q.sentence.replace(/\(\d+\)\s*_+/g, 
+                    `<span class="px-2.5 py-0.5 rounded-md font-extrabold border-b-2 ${badgeColor}">(${q.id}) ${existingAnswer.selected}</span>`
+                );
+                focusedBox.innerHTML = replacedSentence;
+            } else {
+                const highlightedSentence = q.sentence.replace(/\(\d+\)\s*_+/g, 
+                    `<span class="blank-highlight">(${q.id}) __________</span>`
+                );
+                focusedBox.innerHTML = highlightedSentence;
+            }
+
+            // Render Clickable Option Buttons
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                let btnClasses = "w-full text-left p-4 rounded-xl border-2 font-semibold text-sm sm:text-base transition-all flex items-center justify-between ";
+
+                if (!existingAnswer) {
+                    // Unanswered state: interactive and clickable
+                    btnClasses += "bg-white border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 text-slate-800 shadow-sm cursor-pointer active:scale-[0.99]";
+                    btn.onclick = () => selectAnswer(optText);
+                } else {
+                    // Answered state: IRREVERSIBLE LOCK + INSTANT HIGHLIGHT
+                    btn.disabled = true;
+                    btnClasses += "cursor-not-allowed ";
+
+                    if (optText === q.correct) {
+                        btnClasses += "bg-emerald-100 border-emerald-600 text-emerald-950 font-bold shadow-sm";
+                    } else if (optText === existingAnswer.selected && !existingAnswer.isCorrect) {
+                        btnClasses += "bg-red-100 border-red-600 text-red-950 line-through opacity-90";
+                    } else {
+                        btnClasses += "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                    }
+                }
+
+                let statusIconHtml = '';
+                if (existingAnswer) {
+                    if (optText === q.correct) {
+                        statusIconHtml = `<span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded-full font-bold"><i class="fas fa-check mr-1"></i>Correct</span>`;
+                    } else if (optText === existingAnswer.selected && !existingAnswer.isCorrect) {
+                        statusIconHtml = `<span class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full font-bold"><i class="fas fa-times mr-1"></i>Your Choice</span>`;
+                    }
+                }
+
+                btn.className = btnClasses;
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold ${
+                            existingAnswer && optText === q.correct ? 'bg-emerald-600 text-white' :
+                            existingAnswer && optText === existingAnswer.selected ? 'bg-red-600 text-white' :
+                            'bg-slate-100 text-slate-600'
+                        }">${letters[optIdx]}</span>
+                        <span>${optText}</span>
+                    </div>
+                    ${statusIconHtml}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Render Instant Feedback & Bilingual Explanation if answered
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (existingAnswer) {
+                feedbackBox.classList.remove('hidden');
+                if (existingAnswer.isCorrect) {
+                    feedbackBox.className = "rounded-xl border-2 border-emerald-500 bg-emerald-50/90 p-5 mb-6 transition-all";
+                    document.getElementById('feedbackIcon').innerHTML = `<i class="fas fa-check-circle text-emerald-600"></i>`;
+                    document.getElementById('feedbackTitle').className = "font-extrabold text-base text-emerald-900";
+                    document.getElementById('feedbackTitle').textContent = `Excellent! "${q.correct}" is correct.`;
+                } else {
+                    feedbackBox.className = "rounded-xl border-2 border-red-500 bg-red-50/90 p-5 mb-6 transition-all";
+                    document.getElementById('feedbackIcon').innerHTML = `<i class="fas fa-times-circle text-red-600"></i>`;
+                    document.getElementById('feedbackTitle').className = "font-extrabold text-base text-red-900";
+                    document.getElementById('feedbackTitle').textContent = `Incorrect. You chose "${existingAnswer.selected}". The correct answer is "${q.correct}".`;
+                }
+                document.getElementById('explanationEn').textContent = q.en;
+                document.getElementById('explanationAm').textContent = q.am;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Update Navigation Buttons
+            document.getElementById('prevBtn').disabled = (index === 0);
+            const skipBtn = document.getElementById('skipBtn');
+            const nextBtnText = document.getElementById('nextBtnText');
+            if (index === quizQuestions.length - 1) {
+                skipBtn.classList.add('hidden');
+            } else {
+                skipBtn.classList.remove('hidden');
+                nextBtnText.textContent = existingAnswer ? "Next Question" : "Jump Next / Skip";
+            }
+
+            updateProgressStats();
+            updateQuestionGrid();
+        }
+
+        function selectAnswer(selectedOption) {
+            const q = quizQuestions[state.currentIndex];
+            // Enforce irreversible rule
+            if (state.answers[q.id]) return;
+
+            const isCorrect = (selectedOption === q.correct);
+            state.answers[q.id] = {
+                selected: selectedOption,
+                isCorrect: isCorrect
+            };
+
+            // Re-render immediately to lock buttons and show bilingual explanation
+            renderQuestion(state.currentIndex);
+
+            if (state.autoNarrator) {
+                if (isCorrect) {
+                    speakText(`Correct! ${q.correct}.`);
+                } else {
+                    speakText(`Incorrect. The correct answer is ${q.correct}. ${q.en}`);
+                }
+            }
+        }
+
+        function navigateQuestion(delta) {
+            const target = state.currentIndex + delta;
+            if (target >= 0 && target < quizQuestions.length) {
+                renderQuestion(target);
+                if (state.autoNarrator && !state.answers[quizQuestions[target].id]) {
+                    speakCurrentQuestion();
+                }
+            }
+        }
+
+        function updateProgressStats() {
+            const answeredKeys = Object.keys(state.answers);
+            const total = quizQuestions.length;
+            const answeredCount = answeredKeys.length;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            answeredKeys.forEach(k => {
+                if (state.answers[k].isCorrect) correctCount++;
+                else wrongCount++;
+            });
+
+            const pct = Math.round((answeredCount / total) * 100);
+            document.getElementById('progressBar').style.width = `${Math.max(2, pct)}%`;
+            document.getElementById('progressText').textContent = `${answeredCount} / ${total} Answered`;
+            document.getElementById('liveScoreCorrect').textContent = correctCount;
+            document.getElementById('liveScoreWrong').textContent = wrongCount;
+        }
+
+        // =========================================================================
+        // 4. AUTO-GRADING, SUBMISSION, EMAIL & TEACHER PORTAL
+        // =========================================================================
+        function calculateResults() {
+            const total = quizQuestions.length;
+            let correct = 0;
+            let answered = 0;
+
+            quizQuestions.forEach(q => {
+                const ans = state.answers[q.id];
+                if (ans) {
+                    answered++;
+                    if (ans.isCorrect) correct++;
+                }
+            });
+
+            const percentage = Math.round((correct / total) * 100);
+            let grade = 'F';
+            if (percentage >= 90) grade = 'A+';
+            else if (percentage >= 85) grade = 'A';
+            else if (percentage >= 80) grade = 'A-';
+            else if (percentage >= 75) grade = 'B+';
+            else if (percentage >= 70) grade = 'B';
+            else if (percentage >= 65) grade = 'C+';
+            else if (percentage >= 60) grade = 'C';
+            else if (percentage >= 50) grade = 'D';
+
+            return { total, correct, answered, percentage, grade };
+        }
+
+        function submitQuiz() {
+            const stats = calculateResults();
+            const unanswered = stats.total - stats.answered;
+
+            if (unanswered > 0) {
+                const proceed = confirm(`You still have ${unanswered} unanswered question(s). Unanswered items will be graded as 0. Do you want to submit now?`);
+                if (!proceed) return;
+            }
+
+            state.submitted = true;
+            window.speechSynthesis.cancel();
+
+            // Save to Teacher Dashboard localStorage
+            saveRecordToTeacherPortal(stats);
+
+            // Populate Results UI
+            document.getElementById('resStudentName').textContent = state.studentName;
+            document.getElementById('resStudentId').textContent = state.studentId;
+            document.getElementById('resScoreFraction').textContent = `${stats.correct} / ${stats.total}`;
+            document.getElementById('resPercentage').textContent = `${stats.percentage}%`;
+            document.getElementById('resGrade').textContent = stats.grade;
+            document.getElementById('resAnsweredCount').textContent = `${stats.answered} / ${stats.total}`;
+
+            // Render Detailed Breakdown
+            const reviewList = document.getElementById('detailedReviewList');
+            reviewList.innerHTML = '';
+
+            quizQuestions.forEach(q => {
+                const ans = state.answers[q.id];
+                const isCorrect = ans && ans.isCorrect;
+                const userText = ans ? ans.selected : "Unanswered";
+
+                const itemCard = document.createElement('div');
+                itemCard.className = `p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-red-50/50 border-red-200'}`;
+                itemCard.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <span class="font-bold text-xs px-2.5 py-0.5 rounded bg-slate-800 text-white">Blank #${q.id} (Day ${q.day})</span>
+                        <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-red-700'}">
+                            ${isCorrect ? '<i class="fas fa-check-circle mr-1"></i>Correct' : '<i class="fas fa-times-circle mr-1"></i>Incorrect'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-medium text-slate-800 mb-2">${q.sentence}</p>
+                    <div class="text-xs flex flex-wrap gap-4 mb-2">
+                        <span><strong>Your Answer:</strong> <span class="${isCorrect ? 'text-emerald-700 font-bold' : 'text-red-700 font-bold'}">${userText}</span></span>
+                        <span><strong>Correct Answer:</strong> <span class="text-emerald-800 font-bold">${q.correct}</span></span>
+                    </div>
+                    <p class="text-xs text-slate-600"><strong>EN:</strong> ${q.en}</p>
+                    <p class="text-xs text-slate-600 amharic-text mt-1"><strong>AM:</strong> ${q.am}</p>
+                `;
+                reviewList.appendChild(itemCard);
+            });
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (state.autoNarrator) {
+                speakText(`Congratulations ${state.studentName}. You have completed the assessment with a score of ${stats.correct} out of ${stats.total}, or ${stats.percentage} percent.`);
+            }
+        }
+
+        function generateReportText() {
+            const stats = calculateResults();
+            const dateStr = new Date().toLocaleString();
+            let report = `ETHIOPIAN ITINERARY ENGLISH GRAMMAR ASSESSMENT REPORT\n`;
+            report += `======================================================\n`;
+            report += `Student Full Name : ${state.studentName}\n`;
+            report += `Student ID Number : ${state.studentId}\n`;
+            report += `Submission Date   : ${dateStr}\n`;
+            report += `Final Score       : ${stats.correct} / ${stats.total} (${stats.percentage}%)\n`;
+            report += `Letter Grade      : ${stats.grade}\n`;
+            report += `Items Attempted   : ${stats.answered} / ${stats.total}\n`;
+            report += `======================================================\n\n`;
+            report += `ITEM-BY-ITEM SUMMARY:\n`;
+
+            quizQuestions.forEach(q => {
+                const ans = state.answers[q.id];
+                const status = ans ? (ans.isCorrect ? "[PASS]" : "[FAIL]") : "[SKIP]";
+                const chosen = ans ? ans.selected : "None";
+                report += `#${String(q.id).padStart(2, '0')} ${status} Student: "${chosen}" | Correct: "${q.correct}"\n`;
+            });
+
+            return report;
+        }
+
+        function sendScoreViaEmail() {
+            const stats = calculateResults();
+            const teacherEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`ESL Grammar Quiz Result - ${state.studentName} (ID: ${state.studentId}) - ${stats.percentage}%`);
+            const body = encodeURIComponent(generateReportText());
+            window.location.href = `mailto:${teacherEmail}?subject=${subject}&body=${body}`;
+        }
+
+        function copyReportToClipboard() {
+            const report = generateReportText();
+            navigator.clipboard.writeText(report).then(() => {
+                const btnText = document.getElementById('copyBtnText');
+                btnText.textContent = "Copied!";
+                setTimeout(() => { btnText.textContent = "Copy Report"; }, 2500);
+            });
+        }
+
+        // =========================================================================
+        // 5. TEACHER PORTAL STORAGE & EXPORT
+        // =========================================================================
+        const STORAGE_KEY = "ethiopian_itinerary_quiz_records_v1";
+
+        function saveRecordToTeacherPortal(stats) {
+            const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            records.unshift({
+                name: state.studentName,
+                id: state.studentId,
+                score: `${stats.correct} / ${stats.total}`,
+                percentage: `${stats.percentage}%`,
+                grade: stats.grade,
+                timestamp: new Date().toLocaleString()
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function openTeacherModal() {
+            renderTeacherTable();
+            document.getElementById('teacherModal').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacherModal').classList.add('hidden');
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById('teacherTableBody');
+            const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            tbody.innerHTML = '';
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 text-xs">
+                            No completed student assessments recorded yet on this browser.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            records.forEach(rec => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-800">${rec.name}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-600">${rec.id}</td>
+                    <td class="py-3 px-4 font-bold text-emerald-700">${rec.score}</td>
+                    <td class="py-3 px-4">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2 py-0.5 rounded">${rec.percentage} (${rec.grade})</span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+                    <td class="py-3 px-4 text-right">
+                        <a href="mailto:mesayferedegn2@gmail.com?subject=${encodeURIComponent('Student Score: ' + rec.name + ' (' + rec.id + ')')}&body=${encodeURIComponent('Student: ' + rec.name + '\nID: ' + rec.id + '\nScore: ' + rec.score + ' (' + rec.percentage + ')\nDate: ' + rec.timestamp)}" 
+                           class="text-xs font-bold text-emerald-600 hover:underline">
+                            <i class="fas fa-envelope mr-1"></i>Email
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportTeacherCSV() {
+            const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            if (!records.length) {
+                alert("No records available to export.");
+                return;
+            }
+            let csv = "Student Name,ID Number,Score,Percentage,Grade,Timestamp\n";
+            records.forEach(r => {
+                csv += `"${r.name}","${r.id}","${r.score}","${r.percentage}","${r.grade}","${r.timestamp}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "Ethiopian_Itinerary_Quiz_Results.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearTeacherRecords() {
+            if (confirm("Are you sure you want to clear all saved student logs from the Teacher Dashboard?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderTeacherTable();
+            }
+        }
+
+        function resetQuizForNewStudent() {
+            state = {
+                studentName: "",
+                studentId: "",
+                currentIndex: 0,
+                answers: {},
+                autoNarrator: state.autoNarrator,
+                submitted: false
+            };
+            document.getElementById('studentName').value = "";
+            document.getElementById('studentId').value = "";
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
